@@ -1645,11 +1645,6 @@
       max-height: calc(100vh - 8rem);
     }
   }
-  .lg\:min-h-0 {
-    @media (width >= 64rem) {
-      min-height: calc(var(--spacing) * 0);
-    }
-  }
   .lg\:w-1\/2 {
     @media (width >= 64rem) {
       width: calc(1 / 2 * 100%);
@@ -1748,11 +1743,6 @@
   .landscape\:overflow-y-hidden {
     @media (orientation: landscape) {
       overflow-y: hidden;
-    }
-  }
-  .landscape\:overflow-y-scroll {
-    @media (orientation: landscape) {
-      overflow-y: scroll;
     }
   }
   .lg\:landscape\:mt-14 {
