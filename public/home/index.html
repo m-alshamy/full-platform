@@ -79,7 +79,7 @@
 </head>
 
 <body
-  class="lg:h-dvh lg:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row">
+  class="h-dvh landscape:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row">
 
   <div aria-hidden="true" class="
     pointer-events-none
@@ -224,80 +224,72 @@
   </aside>
 
   <!-- Content -->
-  <main class="mt-14 landscape:mt-0 lg:landscape:mt-14 w-full min-h-dvh lg:min-h-0 overflow-y-clip">
+  <main id="main" class="">
 
-    <div id="SecDiv" class="w-full flex flex-col h-full lg:overflow-y-auto">
+    <!-- sections -->
 
-      <!-- sections -->
+    <section id="courses-sec"
+      class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8 border-b-3 border-b-sec-bg/10 min-h-dvh shrink-0">
 
-      <section id="courses-sec"
-        class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8 border-b-3 border-b-sec-bg/10 min-h-dvh shrink-0">
-
-        <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-16 px-12 justify-between items-center">
-          <span class="text-4xl relative flex py-4">كورساتك
-            <div
-              class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
-            </div>
-          </span>
-          <button id="showAllBtn" onclick="refreshCourses('all')"
-            class="group py-2 px-10 border-2 border-sec-bg/40 rounded-xl text-sm w-auto font-semibold shadow-pri-item/50 text-pri-text hover:cursor-pointer active:scale-95 hover:bg-pri-bg/50 select-none">اظهار
-            الكل
-          </button>
-        </div>
-        <div id="container" dir="rtl"
-          class="flex-1 w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-8 py-8">
-
-          <!-- courses here -->
-
-
-          <!--  -->
-
-        </div>
-
-      </section>
-
-      <!-- footer section -->
-
-      <footer class="h-auto w-full flex-col flex justify-between sm:flex-row py-8 sm:px-8 shrink-0">
-
-        <!-- footer logo -->
-        <div class="w-auto h-auto flex flex-col items-center text-center py-8 gap-6">
-          <img src="../img/shami.svg" alt="logo" class="w-36 select-none">
-
-          <span class="text-sec-text font-light sm:w-55">هنا وصف للموقع في قسم التذييل</span>
-          <div class="flex flex-col py-4 gap-2">
-            <span class="text-sec-text text-sm select-none">جميع الحقوق محفوظة @2026-2027</span>
-            <span class="text-sec-text font-light text-xs select-none">Developed By Elshami</span>
+      <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-16 px-12 justify-between items-center">
+        <span class="text-4xl relative flex py-4">كورساتك
+          <div class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
           </div>
+        </span>
+        <button id="showAllBtn" onclick="refreshCourses('all')"
+          class="group py-2 px-10 border-2 border-sec-bg/40 rounded-xl text-sm w-auto font-semibold shadow-pri-item/50 text-pri-text hover:cursor-pointer active:scale-95 hover:bg-pri-bg/50 select-none">اظهار
+          الكل
+        </button>
+      </div>
+      <div id="container" dir="rtl"
+        class="flex-1 w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-8 py-8">
+
+        <!-- courses here -->
+
+
+        <!--  -->
+
+      </div>
+
+    </section>
+
+    <!-- footer section -->
+
+    <footer class="h-auto w-full flex-col flex justify-between sm:flex-row py-8 sm:px-8 shrink-0">
+
+      <!-- footer logo -->
+      <div class="w-auto h-auto flex flex-col items-center text-center py-8 gap-6">
+        <img src="../img/shami.svg" alt="logo" class="w-36 select-none">
+
+        <span class="text-sec-text font-light sm:w-55">هنا وصف للموقع في قسم التذييل</span>
+        <div class="flex flex-col py-4 gap-2">
+          <span class="text-sec-text text-sm select-none">جميع الحقوق محفوظة @2026-2027</span>
+          <span class="text-sec-text font-light text-xs select-none">Developed By Elshami</span>
+        </div>
+      </div>
+
+      <!-- links -->
+      <div
+        class="w-full h-auto grid grid-cols-2 sm:justify-items-end md:grid-cols-3 justify-evenly text-sec-text text-sm text-center py-16 place-items-center gap-y-6 font-light">
+
+        <div class="w-auto h-full flex-col flex lg:gap-4 gap-6">
+          <h1 class="text-pri-text font-normal text-lg pb-6">الروابط</h1>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
         </div>
 
-        <!-- links -->
-        <div
-          class="w-full h-auto grid grid-cols-2 sm:justify-items-end md:grid-cols-3 justify-evenly text-sec-text text-sm text-center py-16 place-items-center gap-y-6 font-light">
-
-          <div class="w-auto h-full flex-col flex lg:gap-4 gap-6">
-            <h1 class="text-pri-text font-normal text-lg pb-6">الروابط</h1>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors">رابط</a>
-          </div>
-
-          <div class="w-auto h-full flex-col flex lg:gap-4 gap-6">
-            <h1 class="text-pri-text font-normal text-lg pb-6">تواصل معنا</h1>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
-                class="fab fa-facebook-square text-blue-500 text-lg"></i>فيسبوك</a>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
-                class="fab fa-youtube text-red-500 text-lg"></i>يوتيوب</a>
-            <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
-                class="fab fa-whatsapp text-green-500 text-lg"></i>واتساب</a>
-          </div>
+        <div class="w-auto h-full flex-col flex lg:gap-4 gap-6">
+          <h1 class="text-pri-text font-normal text-lg pb-6">تواصل معنا</h1>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
+              class="fab fa-facebook-square text-blue-500 text-lg"></i>فيسبوك</a>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
+              class="fab fa-youtube text-red-500 text-lg"></i>يوتيوب</a>
+          <a href="/" class="flex gap-2 hover:text-sec-item  transition-colors"><i
+              class="fab fa-whatsapp text-green-500 text-lg"></i>واتساب</a>
         </div>
-      </footer>
-
-    </div>
-
-
-
+      </div>
+    </footer>
 
   </main>
 

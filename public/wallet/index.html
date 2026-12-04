@@ -79,7 +79,7 @@
 </head>
 
 <body
-  class="lg:h-dvh lg:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row ">
+  class="h-dvh landscape:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row ">
 
   <div aria-hidden="true" class="
     pointer-events-none
@@ -224,44 +224,41 @@
   </aside>
 
   <!-- Content -->
-  <main class="mt-14 landscape:mt-0 lg:landscape:mt-14 w-full min-h-dvh lg:min-h-0 overflow-y-clip">
-    <div class="w-full flex flex-col h-auto overflow-y-auto">
+  <main id="main" class="">
 
-      <!-- sections -->
+    <!-- sections -->
 
-      <section id="courses-sec" class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8">
+    <section id="courses-sec" class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8">
 
-        <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-4 px-12 justify-between items-center">
-          <span class="text-4xl relative flex py-4">محفظتي
-            <div
-              class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
-            </div>
-          </span>
-        </div>
-        <div id="container" dir="rtl"
-          class="h-full w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-16 py-8">
-
-          <p class="font-semibold">رصيدك الحالي : <span id="walletBalance" class="font-bold text-green-600 px-2"></span>
-            ج.م
-          </p>
-
-          <div
-            class="bg-pri-bg/15 p-4 rounded-2xl shadow-lg text-center w-full flex flex-col max-w-md sm:flex-row gap-4 dark:shadow-none border-0 dark:border-3 border-thr-bg">
-            <input type="number" id="rechargeAmount" placeholder="أدخل المبلغ" min="1"
-              class="w-full ring-1 p-2 rounded focus:outline-none ring-pri-text focus:ring-pri-item flex-3" dir="ltr">
-
-            <button id="rechargeButton"
-              class="group py-3 px-6 bg-linear-to-r from-pri-item to-thr-item rounded-xl text-sm w-full font-semibold shadow-lg  shadow-pri-item/50 text-black transition-transform hover:cursor-pointer hover:shadow-lg active:shadow-lg active:scale-95 select-none flex-1">
-              شحن
-            </button>
+      <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-4 px-12 justify-between items-center">
+        <span class="text-4xl relative flex py-4">محفظتي
+          <div class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
           </div>
+        </span>
+      </div>
+      <div id="container" dir="rtl"
+        class="h-full w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-16 py-8">
 
+        <p class="font-semibold">رصيدك الحالي : <span id="walletBalance" class="font-bold text-green-600 px-2"></span>
+          ج.م
+        </p>
+
+        <div
+          class="bg-pri-bg/15 p-4 rounded-2xl shadow-lg text-center w-full flex flex-col max-w-md sm:flex-row gap-4 dark:shadow-none border-0 dark:border-3 border-thr-bg">
+          <input type="number" id="rechargeAmount" placeholder="أدخل المبلغ" min="1"
+            class="w-full ring-1 p-2 rounded focus:outline-none ring-pri-text focus:ring-pri-item flex-3" dir="ltr">
+
+          <button id="rechargeButton"
+            class="group py-3 px-6 bg-linear-to-r from-pri-item to-thr-item rounded-xl text-sm w-full font-semibold shadow-lg  shadow-pri-item/50 text-black transition-transform hover:cursor-pointer hover:shadow-lg active:shadow-lg active:scale-95 select-none flex-1">
+            شحن
+          </button>
         </div>
-        <p id="rechargeError" class="text-red-400 mt-4 text-sm hidden"></p>
 
-      </section>
+      </div>
+      <p id="rechargeError" class="text-red-400 mt-4 text-sm hidden"></p>
 
-    </div>
+    </section>
+
 
 
 

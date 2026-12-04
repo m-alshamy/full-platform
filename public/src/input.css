@@ -14,6 +14,9 @@
 }
 
 @layer components {
+    #main {
+        @apply flex flex-col h-full mt-14 landscape:mt-0 lg:landscape:mt-14 w-full min-h-dvh lg:min-h-0 landscape:overflow-y-scroll;
+    }
     .ph {
         @apply inline-block;
     }

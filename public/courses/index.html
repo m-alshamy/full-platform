@@ -79,7 +79,7 @@
 </head>
 
 <body
-  class="lg:h-dvh lg:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row ">
+  class="h-dvh landscape:overflow-y-hidden font-noto text-pri-text scroll-smooth selection:bg-pri-item/40 flex flex-row ">
 
   <div aria-hidden="true" class="
     pointer-events-none
@@ -224,40 +224,33 @@
   </aside>
 
   <!-- Content -->
-  <main class="mt-14 landscape:mt-0 lg:landscape:mt-14 w-full min-h-dvh lg:min-h-0 overflow-y-clip">
+  <main id="main" class="">
 
-    <div class="w-full flex flex-col h-full overflow-y-auto">
+    <!-- sections -->
 
-      <!-- sections -->
+    <section id="courses-sec" class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8">
 
-      <section id="courses-sec" class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between gap-8">
+      <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-8 px-12 justify-between items-center">
+        <span class="text-4xl relative flex py-4 text-center">جميع الكورسات
+          <div class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
+          </div>
+        </span>
+        <button id="showAllBtn" onclick="refreshCourses('all')"
+          class="group py-2 px-10 border-2 border-sec-bg/40 rounded-xl text-sm w-auto font-semibold shadow-pri-item/50 text-pri-text hover:cursor-pointer active:scale-95 hover:bg-pri-bg/50 select-none">اظهار
+          الكل
+        </button>
+      </div>
+      <div id="container" dir="rtl"
+        class="h-full w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-8 py-8">
 
-        <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-8 px-12 justify-between items-center">
-          <span class="text-4xl relative flex py-4 text-center">جميع الكورسات
-            <div
-              class="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-pri-item to-transparent">
-            </div>
-          </span>
-          <button id="showAllBtn" onclick="refreshCourses('all')"
-            class="group py-2 px-10 border-2 border-sec-bg/40 rounded-xl text-sm w-auto font-semibold shadow-pri-item/50 text-pri-text hover:cursor-pointer active:scale-95 hover:bg-pri-bg/50 select-none">اظهار
-            الكل
-          </button>
-        </div>
-        <div id="container" dir="rtl"
-          class="h-full w-full flex flex-col md:flex-row flex-wrap items-center justify-evenly gap-8 py-8">
-
-          <!-- courses here -->
+        <!-- courses here -->
 
 
-          <!--  -->
+        <!--  -->
 
-        </div>
+      </div>
 
-      </section>
-
-    </div>
-
-
+    </section>
 
 
   </main>
