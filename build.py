@@ -57,6 +57,10 @@ CONFIG = {
     "tailwindOutput": "dist/output.css",           # نسبةً لمجلد المصدر (ولمجلد الإنتاج)
     "tailwindMinifyArgs": ["--minify"],
 
+    # --- تنظيف التعليقات في الإنتاج ---
+    "cleanCommentsEnabled": True,
+    "cleanScript": "clean.py",                     # نسبةً لمكان السكربت
+
     # --- سطر الأوامر ---
     "watchFlag": "--watch",
     "buildFlag": "--build",
@@ -234,6 +238,20 @@ def run_tailwind(input_path: Path, output_path: Path, extra_args) -> int:
 
 
 # ======================================================================
+#  تنظيف التعليقات في الإنتاج
+# ======================================================================
+def run_clean_script(output_dir: Path) -> int:
+    clean_path = SCRIPT_DIR / CONFIG["cleanScript"]
+    if not clean_path.exists():
+        warn(f"clean script not found: {clean_path}")
+        return 1
+    cmd = [sys.executable, str(clean_path), str(output_dir)]
+    info("Running comment cleaner...")
+    res = subprocess.run(cmd, cwd=SCRIPT_DIR)
+    return res.returncode
+
+
+# ======================================================================
 #  البناء النهائي (--build)
 # ======================================================================
 def clean_dir(directory: Path):
@@ -295,7 +313,7 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
                 text = p.read_text(encoding=CONFIG["encoding"])
                 p.write_text(strip_tags(text), encoding=CONFIG["encoding"])
 
-    # 4) tailwind minify في الإنتاج فقط (آخر خطوة)
+    # 4) tailwind minify في الإنتاج فقط
     if CONFIG["tailwindEnabled"]:
         code = run_tailwind(
             source_dir / CONFIG["tailwindInput"],
@@ -304,6 +322,13 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
         )
         if code != 0:
             warn(f"tailwind exited with code {code}")
+            return code
+
+    # 5) تشغيل سكربت تنظيف التعليقات في مجلد الإنتاج فقط (آخر خطوة)
+    if CONFIG["cleanCommentsEnabled"]:
+        code = run_clean_script(output_dir)
+        if code != 0:
+            warn(f"clean script exited with code {code}")
             return code
 
     info("Build completed successfully.")
