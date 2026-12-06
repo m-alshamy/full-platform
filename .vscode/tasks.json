@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tailwind watch",
+      "type": "shell",
+      "command": "./tailwindcss-linux-x64 -i ./src/src/input.css -o ./src/dist/output.css --watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "dev", "reveal": "always" }
+    },
+    {
+      "label": "Build watch",
+      "type": "shell",
+      "command": "python3 build.py --watch",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "dev", "reveal": "always" }
+    },
+    {
+      "label": "Dev",
+      "dependsOn": ["Tailwind watch", "Build watch"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

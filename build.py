@@ -21,12 +21,8 @@ CONFIG = {
     # ملف المكونات (نسبةً لمجلد المصدر)
     "componentsFile": "components.html",
 
-    # ملفات html التي ستُعالَج فقط (نسبةً لمجلد المصدر)
-    "htmlFilesToProcess": [
-        "index.html",
-        "about.html",
-        "pages/contact.html",
-    ],
+    # امتداد الملفات التي يُبحث فيها عن وسوم include (خارج قائمة التجاهل)
+    "htmlExtensions": [".html"],
 
     # ما يُتجاهل عند النسخ للإنتاج: اسم مجرد (في أي مستوى) أو مسار نسبي من المصدر
     "ignoreList": [
@@ -40,8 +36,8 @@ CONFIG = {
     ],
 
     # هيكل العلامات في صفحات html ({name} مكان اسم المكون)
-    "pageStartTag": "<!-- start-include:{name} -->",
-    "pageEndTag": "<!-- end-include:{name} -->",
+    "pageStartTag": "<!-- start:{name} -->",
+    "pageEndTag": "<!-- end:{name} -->",
 
     # هيكل العلامات في ملف المكونات
     "componentStartTag": "<!-- component:{name} -->",
@@ -54,12 +50,11 @@ CONFIG = {
 
     "encoding": "utf-8",
 
-    # --- tailwind ---
+    # --- tailwind (للبناء النهائي فقط؛ المراقبة تشغَّل منفصلة) ---
     "tailwindEnabled": True,
     "tailwindBinary": "./tailwindcss-linux-x64",   # نسبةً لمكان السكربت
     "tailwindInput": "src/input.css",              # نسبةً لمجلد المصدر
     "tailwindOutput": "dist/output.css",           # نسبةً لمجلد المصدر (ولمجلد الإنتاج)
-    "tailwindWatchArgs": ["--watch"],
     "tailwindMinifyArgs": ["--minify"],
 
     # --- سطر الأوامر ---
@@ -166,7 +161,6 @@ def strip_tags(html: str) -> str:
 def update_source_html(path: Path, components: dict, label: str) -> bool:
     """يعدّل ملف html الأصلي في مكانه، ويكتب فقط إن تغيّر المحتوى."""
     if not path.exists():
-        warn(f"HTML file not found: {label}")
         return False
     old = path.read_text(encoding=CONFIG["encoding"])
     new = inject_components(old, components, label)
@@ -177,8 +171,29 @@ def update_source_html(path: Path, components: dict, label: str) -> bool:
     return True
 
 
+def find_html_files(source_dir: Path, output_dir: Path = None):
+    """يعيد المسارات النسبية (posix) لكل ملفات html غير المتجاهلة في المصدر."""
+    found = []
+    out = output_dir.resolve() if output_dir else None
+
+    def walk(current: Path):
+        for item in sorted(current.iterdir()):
+            rel = item.relative_to(source_dir).as_posix()
+            if is_ignored(rel):
+                continue
+            if out and item.resolve() == out:      # الإنتاج داخل المصدر
+                continue
+            if item.is_dir():
+                walk(item)
+            elif item.suffix.lower() in CONFIG["htmlExtensions"]:
+                found.append(rel)
+
+    walk(source_dir)
+    return found
+
+
 # ======================================================================
-#  tailwind
+#  tailwind (التصغير في البناء النهائي)
 # ======================================================================
 def tailwind_available() -> bool:
     if not CONFIG["tailwindEnabled"]:
@@ -190,7 +205,7 @@ def tailwind_available() -> bool:
     return True
 
 
-def start_tailwind(input_path: Path, output_path: Path, extra_args):
+def run_tailwind(input_path: Path, output_path: Path, extra_args) -> int:
     binary = str(SCRIPT_DIR / CONFIG["tailwindBinary"])
     cmd = [binary, "-i", str(input_path), "-o", str(output_path), *extra_args]
     info("Running: " + " ".join(cmd))
@@ -213,16 +228,9 @@ def start_tailwind(input_path: Path, output_path: Path, extra_args):
 
     t = threading.Thread(target=pump, daemon=True)
     t.start()
-    return proc, t
-
-
-def stop_process(proc):
-    if proc and proc.poll() is None:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+    code = proc.wait()
+    t.join()
+    return code
 
 
 # ======================================================================
@@ -271,7 +279,8 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
 
     # 1) تعديل html الأصلي في المصدر من ملف المكونات
     components = load_components(source_dir)
-    for rel in CONFIG["htmlFilesToProcess"]:
+    html_files = find_html_files(source_dir, output_dir)
+    for rel in html_files:
         update_source_html(source_dir / rel, components, rel)
 
     # 2) تفريغ الإنتاج ونسخ كل شيء (مع التجاهل)
@@ -280,7 +289,7 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
 
     # 3) إزالة العلامات من html الإنتاج إن طُلب ذلك
     if not CONFIG["keepTagsInOutput"]:
-        for rel in CONFIG["htmlFilesToProcess"]:
+        for rel in html_files:
             p = output_dir / rel
             if p.exists():
                 text = p.read_text(encoding=CONFIG["encoding"])
@@ -288,13 +297,11 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
 
     # 4) tailwind minify في الإنتاج فقط (آخر خطوة)
     if CONFIG["tailwindEnabled"]:
-        proc, t = start_tailwind(
+        code = run_tailwind(
             source_dir / CONFIG["tailwindInput"],
             output_dir / CONFIG["tailwindOutput"],
             CONFIG["tailwindMinifyArgs"],
         )
-        code = proc.wait()
-        t.join()
         if code != 0:
             warn(f"tailwind exited with code {code}")
             return code
@@ -304,7 +311,7 @@ def final_build(source_dir: Path, output_dir: Path) -> int:
 
 
 # ======================================================================
-#  وضع المراقبة (--watch): يعدّل ملفات المصدر مباشرة والإنتاج لا يُمس
+#  وضع المراقبة (--watch): يعدّل html المصدر فقط والإنتاج لا يُمس
 # ======================================================================
 def mtime(path: Path):
     try:
@@ -324,53 +331,48 @@ def ask_yes_no() -> bool:
 
 def watch(source_dir: Path, output_dir: Path) -> int:
     comp_path = source_dir / CONFIG["componentsFile"]
-    html_paths = {rel: source_dir / rel for rel in CONFIG["htmlFilesToProcess"]}
     components = load_components(source_dir)
-    state = {comp_path: mtime(comp_path)}
+    comp_state = mtime(comp_path)
+    state = {}   # rel -> mtime
 
     def process(rel):
-        update_source_html(html_paths[rel], components, rel)
-        state[html_paths[rel]] = mtime(html_paths[rel])  # لتجاهل كتابتنا نحن
+        p = source_dir / rel
+        update_source_html(p, components, rel)
+        state[rel] = mtime(p)   # لتجاهل كتابتنا نحن
 
-    for rel in html_paths:
-        state[html_paths[rel]] = None
+    for rel in find_html_files(source_dir, output_dir):
         process(rel)
-
-    tw_proc = None
-    if tailwind_available():
-        tw_proc, _ = start_tailwind(
-            source_dir / CONFIG["tailwindInput"],
-            source_dir / CONFIG["tailwindOutput"],
-            CONFIG["tailwindWatchArgs"],
-        )
 
     info("Watching for changes... (Ctrl+C to stop)")
     try:
         while True:
             time.sleep(CONFIG["pollIntervalSec"])
 
-            if tw_proc and tw_proc.poll() is not None:
-                warn(f"tailwind stopped with code {tw_proc.returncode}")
-                tw_proc = None
+            current = find_html_files(source_dir, output_dir)
 
-            if mtime(comp_path) != state[comp_path]:
+            # ملفات حُذفت
+            for rel in list(state):
+                if rel not in current:
+                    del state[rel]
+
+            # المكونات تغيّرت: أعد معالجة الكل
+            if mtime(comp_path) != comp_state:
                 time.sleep(0.05)
-                state[comp_path] = mtime(comp_path)
+                comp_state = mtime(comp_path)
                 info(f"Components changed: {CONFIG['componentsFile']}")
                 components = load_components(source_dir)
-                for rel in html_paths:
+                for rel in current:
                     process(rel)
                 continue
 
-            for rel, p in html_paths.items():
-                if mtime(p) != state[p]:
+            # ملفات جديدة أو معدّلة
+            for rel in current:
+                if rel not in state or mtime(source_dir / rel) != state[rel]:
                     time.sleep(0.05)
                     process(rel)
     except KeyboardInterrupt:
         print()
         info("Stopping watch...")
-    finally:
-        stop_process(tw_proc)   # يُوقَف قبل السؤال حتى لا تتداخل مخرجاته معه
 
     if CONFIG["askBuildOnExit"] and ask_yes_no():
         return final_build(source_dir, output_dir)
@@ -388,7 +390,7 @@ def main() -> int:
     parser.add_argument("output", nargs="?", help="output folder")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(CONFIG["watchFlag"], dest="watch", action="store_true",
-                      help="dev mode: update source html + watch tailwind")
+                      help="dev mode: keep html components up to date in source")
     mode.add_argument(CONFIG["buildFlag"], dest="build", action="store_true",
                       help="final build into the output folder")
     args = parser.parse_args()
