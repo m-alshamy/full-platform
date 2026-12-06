@@ -1,0 +1,7 @@
+## it must be tailwind standalone cli in project root with script
+
+## for manual tailwind
+./tailwindcss-linux-x64 -i ./src/input.css -o ./dist/output.css --watch
+
+## for build script help
+python3 build.py
