@@ -27,7 +27,7 @@ CONFIG = {
     # ما يُتجاهل عند النسخ للإنتاج: اسم مجرد (في أي مستوى) أو مسار نسبي من المصدر
     "ignoreList": [
         "components.html",
-        "src/input.css",       # مدخل tailwind
+        "src",       # مدخل tailwind
         "dist/output.css",     # يُنتَج في الإنتاج من tailwind --minify فقط
         "node_modules",
         ".git",
