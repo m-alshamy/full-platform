@@ -121,15 +121,12 @@
 
     <div class="flex-1 min-h-0 w-full flex flex-col lg:flex-row">
 
-        <!-- نصف نموذجي الدخول والتسجيل -->
         <section class="w-full lg:w-1/2 h-full flex flex-col overflow-y-auto px-4 py-18 sm:px-8">
             <div
                 class="m-auto border-0 dark:border-2 border-sec-bg/20 backdrop-blur-xl px-6 py-4 sm:px-8 shadow-sec-bg/20 shadow-lg dark:shadow-none w-full max-w-md rounded-3xl">
                 <h2 class="text-2xl font-bold mb-6 text-center lg:hidden">تسجيل الدخول للمنصة</h2>
                 <div id="auth-section">
 
-
-                    <!-- أزرار التبديل بين النموذجين -->
                     <div class="flex mb-6 border-b" role="tablist">
                         <button id="tab-login" onclick="showTab('login')" role="tab" aria-selected="true"
                             class="flex-1 py-2 font-bold text-sec-item border-b-2 border-sec-item cursor-pointer">
@@ -141,7 +138,6 @@
                         </button>
                     </div>
 
-                    <!-- نموذج تسجيل الدخول -->
                     <form id="login-form" class="flex flex-col gap-3" onsubmit="event.preventDefault(); login();">
 
                         <div>
@@ -164,11 +160,9 @@
                         </button>
                     </form>
 
-                    <!-- نموذج إنشاء حساب -->
                     <form id="register-form" class="hidden flex-col gap-7"
                         onsubmit="event.preventDefault(); register();">
 
-                        <!-- بيانات الحساب -->
                         <fieldset class="flex flex-col gap-3">
                             <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
                                 بيانات الحساب</legend>
@@ -196,13 +190,10 @@
                             </div>
                         </fieldset>
 
-                        <!-- البيانات الشخصية -->
-
                         <fieldset class="flex flex-col gap-3">
                             <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
                                 البيانات الشخصية</legend>
 
-                            <!-- تعديل حقول الاسم إلى 4 حقول في صف واحد -->
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <div>
                                     <label for="fname" class="field-label">الاسم الأول</label>
@@ -242,7 +233,6 @@
                             </div>
                         </fieldset>
 
-                        <!-- بيانات الدراسة -->
                         <fieldset class="flex flex-col gap-3">
                             <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
                                 بيانات الصف الدراسي</legend>
@@ -282,7 +272,6 @@
             </div>
         </section>
 
-        <!-- نصف الترحيب -->
         <aside
             class="hidden lg:flex lg:w-1/2 h-full relative overflow-hidden items-center justify-center bg-linear-to-br from-pri-item/10 via-transparent to-sec-item/10 border-r border-sec-bg/10">
 

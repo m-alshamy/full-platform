@@ -1,6 +1,3 @@
-// يعتمد على supabaseClient و supabasePublic المُعرَّفين في interface.js، حمّله بعده في index.html
-
-// معرّفات عناصر القالب (<template id="courseTemplate">) في index.html
 const TPL_IDS = [
     'course-card',
     'course-image',
@@ -15,7 +12,6 @@ async function fetchOwnedCourses() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) return [];
 
-    // 1) مشتريات المستخدم الحالي — بيانات شخصية، من العميل الأساسي بدون كاش
     const { data: purchases, error: purchasesError } = await supabaseClient
         .from('purchases')
         .select('course_id')
@@ -30,7 +26,6 @@ async function fetchOwnedCourses() {
     const ownedIds = new Set(purchases.map((p) => p.course_id));
     if (!ownedIds.size) return [];
 
-    // 2) بيانات الكورسات العامة — نفس الطلب لكل الزوار فيبقى قابلاً للكاش
     const { data: courses, error: coursesError } = await supabaseClient
         .from('courses')
         .select('id, name, image, about')
@@ -41,14 +36,12 @@ async function fetchOwnedCourses() {
         return [];
     }
 
-    // 3) الفلترة محلياً: المملوك فقط
     return courses.filter((course) => ownedIds.has(course.id));
 }
 async function fetchAllCourses() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) return [];
 
-    // 1) مشتريات المستخدم الحالي — بيانات شخصية، من العميل الأساسي بدون كاش
     const { data: purchases, error: purchasesError } = await supabaseClient
         .from('purchases')
         .select('course_id')
@@ -62,7 +55,6 @@ async function fetchAllCourses() {
     const ownedIds = new Set(purchases.map((p) => p.course_id));
     if (!ownedIds.size) return [];
 
-    // 2) بيانات الكورسات العامة — نفس الطلب لكل الزوار فيبقى قابلاً للكاش
     const { data: courses, error: coursesError } = await supabaseClient
         .from('courses')
         .select('id, name, image, about')
@@ -73,10 +65,9 @@ async function fetchAllCourses() {
         return [];
     }
 
-    // 3) الفلترة محلياً: المملوك فقط
     return courses.filter((course) => ownedIds.has(course.id));
 }
-// يحوّل رابط الصورة إلى قيمة CSS آمنة لـ background-image (http/https أو مسار نسبي فقط)
+
 function toCssUrl(rawUrl) {
     if (!rawUrl) return '';
     try {
@@ -89,33 +80,28 @@ function toCssUrl(rawUrl) {
 }
 
 function buildCourseCard(template, course) {
-    // نسخة جديدة من القالب لكل كورس
+
     const fragment = template.content.cloneNode(true);
     const el = (id) => fragment.getElementById(id);
 
-    // النصوص عبر textContent (لا innerHTML) لمنع حقن HTML من قاعدة البيانات
     el('course-name').textContent = course.name ?? '';
     el('course-about').textContent = course.about ?? '';
     el('price-container').hidden = true;
 
-    // صورة الخلفية: CSS خام inline على العنصر نفسه، وليس كلاس tailwind
     const image = el('course-image');
     const cssUrl = toCssUrl(course.image);
     if (cssUrl) {
         image.style.backgroundImage = cssUrl;
     }
 
-    // الكورس مملوك أصلاً، فلا حاجة لزر الاشتراك
     el('course-sub-btn').remove();
     el('course-open-btn').classList.add('bg-thr-item/10', 'dark:bg-pri-item/15', 'dark:border-thr-item/40');
     el('course-open-btn').classList.replace('border-sec-bg/40', 'border-sec-item/40');
 
-    // ربط معرّف الكورس بالبطاقة والزر لاستخدامه لاحقاً (فتح المحتوى)
     const card = el('course-card');
     card.dataset.courseId = course.id;
     el('course-open-btn').dataset.courseId = course.id;
 
-    // إزالة المعرّفات من النسخة حتى لا تتكرر في الصفحة
     TPL_IDS.forEach((id) => el(id)?.removeAttribute('id'));
 
     return fragment;
@@ -151,7 +137,7 @@ function openCourse(courseId) {
     window.location.href = `/course?id=${courseId}`;
     console.log('open', courseId);
 }
-// تفويض الأحداث: مستمع واحد للحاوية يخدم كل الأزرار حتى بعد إعادة الرسم
+
 document.addEventListener('DOMContentLoaded', () => {
     refreshCourses('owend');
 

@@ -38,8 +38,6 @@ function showTab(tab) {
     errorMessage.classList.add('hidden');
 }
 
-// ---------- تنظيف المدخلات ----------
-
 const NAME_FIELDS = [
     ['fname', 'الاسم الأول'],
     ['sname', 'الاسم الثاني'],
@@ -47,12 +45,10 @@ const NAME_FIELDS = [
     ['lname', 'الاسم الأخير'],
 ];
 
-// حروف عربية فقط: يحذف المسافات والأرقام والرموز والتشكيل والتطويل وأي حرف غير عربي
 function cleanArabicName(value) {
     return value.replace(/[^\u0621-\u063A\u0641-\u064A]/g, '');
 }
 
-// رقم مصري: يحوّل الأرقام الهندية (٠-٩) إلى لاتينية، يحذف كل ما ليس رقماً، ويحوّل 20+ إلى 0
 function cleanPhone(value) {
     return value
         .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
@@ -61,14 +57,11 @@ function cleanPhone(value) {
 }
 const PHONE_REGEX = /^01[0125]\d{8}$/;
 
-// منع الأحرف غير المسموحة أثناء الكتابة واللصق في حقول الاسم
 NAME_FIELDS.forEach(([id]) => {
     document.getElementById(id).addEventListener('input', (e) => {
         e.target.value = cleanArabicName(e.target.value);
     });
 });
-
-// ---------- إنشاء الحساب ----------
 
 async function register() {
     const email = document.getElementById('register-email').value.trim().toLowerCase();
@@ -84,7 +77,6 @@ async function register() {
         return;
     }
 
-    // الاسم الرباعي: كل حقل كلمة عربية واحدة بدون مسافات
     const names = [];
     for (const [id, label] of NAME_FIELDS) {
         const name = cleanArabicName(document.getElementById(id).value);
@@ -107,7 +99,6 @@ async function register() {
         return;
     }
 
-    // مفاتيح البيانات = أسماء أعمدة القاعدة
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
         password: password,

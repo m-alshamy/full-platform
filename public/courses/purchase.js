@@ -1,5 +1,3 @@
-// يعتمد على supabaseClient المُعرَّف في interface.js، حمّله بعده في index.html
-
 async function purchaseCourse(courseId, buttonEl) {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) {

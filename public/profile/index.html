@@ -39,7 +39,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
 
-  <!-- تضمين مكتبة charts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chartist/0.11.4/chartist.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chartist/0.11.4/chartist.min.css">
   <script src="../statictes/statictes.js" defer></script>
@@ -48,19 +47,16 @@
   <script src="../js/main.js" defer></script>
   <script src="layout.js" defer></script>
 
-  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/3.0.0/typed.umd.min.js"></script> -->
-
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f172a">
   <meta name="description" content="عنوان الموقع هنا">
-  <!-- <link rel="canonical" href=""> -->
+
   <meta name="theme-color" content="#14b8a6">
   <meta property="og:title" content="منصة أ/محمد الشامي">
   <meta property="og:description" content="هنا وصف للموقع في سطري الى سطرين">
   <meta property="og:locale" content="ar_AR">
-  <!-- <meta property="og:image" content=""> -->
-  <!-- <meta property="og:url" content=""> -->
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="منصة أ/محمد الشامي">
   <script type="application/ld+json">
@@ -148,8 +144,6 @@
 
   </header>
 
-  <!-- sm aside menu -->
-
   <aside id="sideMenu"
     class="fixed right-0 h-[calc(100dvh-3.5rem)] w-[75%] sm:w-[50%] translate-x-full bottom-0 items-start lg:hidden flex flex-col justify-evenly py-20 font-medium z-50 text-pri-text bg-pri-bg/60 backdrop-blur-sm transition-transform portrait:flex landscape:hidden [--active-bg:var(--color-sec-bg)]/6">
     <a href="../home" data-route="home">
@@ -182,11 +176,8 @@
   <div id="sideBlack" class="hidden w-full h-full fixed z-48 bg-sec-bg/20 backdrop-blur-sm landscape:hidden">
   </div>
 
-  <!-- lg aside bar -->
-
   <aside id="sideBar"
     class="relative h-[calc(100dvh-3.5rem)] mt-14 lg:landscape:flex items-center hidden lg:flex flex-col justify-start pt-24 pb-8 font-medium text-pri-text backdrop-blur-sm overflow-x-hidden overflow-y-auto border-l-3 border-l-sec-bg/10 gap-10 portrait:hidden landscape:hidden [--active-bg:var(--color-thr-bg)]/70">
-    <!-- collapse btn -> just hide all spans-->
 
     <button id="clpsBtn" onclick="toggleCollapse()"
       class=" rounded-lg hover:cursor-pointer active:scale-95 select-none group self-end top-0 left-0 p-1 absolute">
@@ -220,10 +211,8 @@
 
   </aside>
 
-  <!-- Content -->
   <main id="main" class="">
 
-    <!-- sections -->
     <section class="h-auto w-full py-8 px-8 flex flex-col items-center justify-between">
 
       <div id="cor-title" class="w-full h-auto flex flex-col sm:flex-row gap-4 px-12 justify-between items-center">
@@ -259,8 +248,6 @@
         </div>
 
         <div id="content" class="flex-2 w-full h-full md:px-16">
-
-          <!-- account section -->
 
           <section id="acc_sec" class="flex flex-col gap-16 md:px-8 border-b-3 border-b-sec-bg/10 py-8">
 
@@ -306,9 +293,6 @@
             </div>
           </section>
 
-          <!-- end -->
-          <!-- statictes section -->
-
           <section id="statictes_sec" class="flex flex-col gap-16 md:px-8 py-8">
 
             <div id="cor-title" class="w-full h-auto flex flex-row justify-between items-center">
@@ -320,7 +304,6 @@
 
               <div class="w-full flex flex-col-reverse md:flex-row items-center justify-between gap-24">
 
-                <!-- donut chart -->
                 <div
                   class="flex flex-col col-1 text-center w-full h-full aspect-square items-center px-4 relative max-w-sm">
                   <span>تقدمك في المحاضرات</span>
@@ -339,9 +322,7 @@
                     </div>
                   </div>
                 </div>
-                <!--  -->
 
-                <!-- exams data -->
                 <div
                   class="flex flex-col col-1 text-center w-full h-full aspect-square items-center justify-center gap-16 p-1 relative">
 
@@ -367,21 +348,10 @@
                   </div>
 
                 </div>
-                <!--  -->
 
               </div>
 
-              <!-- line chart -->
-              <!-- <div
-                  class="flex flex-col gap-8 text-center relative w-full h-full aspect-square justify-between items-center max-h-80 col-span-2 py-8">
-                  <span>مستواك من بداية العام الدراسي</span>
-                  <div id="activity-chart" class="ct-chart w-full h-full"></div>
-                </div> -->
-              <!--  -->
-
           </section>
-
-          <!--  -->
 
         </div>
 

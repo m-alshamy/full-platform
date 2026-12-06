@@ -1,6 +1,3 @@
-// يعتمد على supabaseClient المُعرَّف في interface.js، حمّله بعده في index.html
-
-// معرّفات عناصر القالب (<template id="courseTemplate">) في index.html
 const TPL_IDS = [
     'course-card',
     'course-image',
@@ -14,7 +11,6 @@ const TPL_IDS = [
 
 const COURSE_COLUMNS = 'id, name, image, about, price';
 
-// معرّفات الكورسات المملوكة للمستخدم الحالي (Set فارغة لو غير مسجل أو حدث خطأ)
 async function fetchOwnedIds() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) return new Set();
@@ -30,8 +26,6 @@ async function fetchOwnedIds() {
     return new Set(data.map((p) => p.course_id));
 }
 
-// الدالة المشتركة: الكورسات الأحدث أولاً + علامة owned لكل كورس
-// limit: عدد الكورسات المطلوب، أو undefined لسحب الكل
 async function fetchCourses(limit) {
     let query = supabasePublic
         .from('courses')
@@ -40,7 +34,6 @@ async function fetchCourses(limit) {
 
     if (limit) query = query.limit(limit);
 
-    // الاستعلامان مستقلان فننفذهما بالتوازي
     const [{ data: courses, error }, ownedIds] = await Promise.all([
         query,
         fetchOwnedIds(),
@@ -54,10 +47,9 @@ async function fetchCourses(limit) {
     return courses.map((course) => ({ ...course, owned: ownedIds.has(course.id) }));
 }
 
-const fetchLatestCourses = () => fetchCourses(4); // الافتراضية: أحدث 4 كورسات
-const fetchAllCourses = () => fetchCourses();     // كل الكورسات
+const fetchLatestCourses = () => fetchCourses(4);
+const fetchAllCourses = () => fetchCourses();
 
-// يحوّل رابط الصورة إلى قيمة CSS آمنة لـ background-image (http/https أو مسار نسبي فقط)
 function toCssUrl(rawUrl) {
     if (!rawUrl) return '';
     try {
@@ -86,13 +78,13 @@ function buildCourseCard(template, course) {
     const subBtn = el('course-sub-btn');
 
     if (course.owned) {
-        // مملوك: بدون شارة سعر وبدون زر اشتراك
+
         priceBox.hidden = true;
         subBtn.remove();
         el('course-open-btn').classList.add('bg-thr-item/10', 'dark:bg-pri-item/20', 'dark:border-thr-item/40');
         el('course-open-btn').classList.replace('border-sec-bg/40', 'border-sec-item/40');
     } else {
-        // غير مملوك: إظهار الشارة والسعر وإبقاء زر الاشتراك
+
         priceBox.hidden = false;
         el('course-price').textContent = course.price ?? '';
         subBtn.dataset.courseId = course.id;
@@ -101,7 +93,6 @@ function buildCourseCard(template, course) {
     el('course-card').dataset.courseId = course.id;
     el('course-open-btn').dataset.courseId = course.id;
 
-    // إزالة المعرّفات من النسخة حتى لا تتكرر في الصفحة
     TPL_IDS.forEach((id) => el(id)?.removeAttribute('id'));
 
     return fragment;
@@ -124,7 +115,6 @@ function renderCourses(courses) {
     );
 }
 
-// يتذكر آخر وضع عرض، فبعد الشراء تُعاد رسم القائمة بنفس الوضع
 let currentMode = 'latest';
 
 async function refreshCourses(mode = currentMode) {
@@ -133,7 +123,6 @@ async function refreshCourses(mode = currentMode) {
     else renderCourses(await fetchLatestCourses());
 }
 
-// تفويض الأحداث: مستمع واحد للحاوية يخدم كل الأزرار حتى بعد إعادة الرسم
 document.addEventListener('DOMContentLoaded', () => {
     refreshCourses('latest');
 

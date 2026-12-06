@@ -1,6 +1,3 @@
-// يعتمد هذا الملف على supabaseClient المُعرَّف مسبقًا في interface.js
-// لذا يجب تحميله بعد interface.js في index.html
-
 async function fetchWalletBalance() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) return;

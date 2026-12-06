@@ -1,4 +1,3 @@
-// جلب بيانات الحساب: الايميل من الجلسة، وباقي البيانات من جدول user_data
 document.addEventListener('DOMContentLoaded', async () => {
     const setText = (id, value) => {
         const el = document.getElementById(id);
