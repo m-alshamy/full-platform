@@ -1,7 +1,14 @@
-## it must be tailwind standalone cli in project root with script
+    ## it must be tailwind standalone cli in project root with the script
 
-## for manual tailwind
+## for Full Watch
+ctrl+shift+B
+ctrl+shift+P > TASKS: RUN TASK > DEV
+
+## for Final Build
+python3 build.py --build
+
+    ## for manual tailwind
 ./tailwindcss-linux-x64 -i ./src/input.css -o ./dist/output.css --watch
 
-## for build script help
+    ## for build script help
 python3 build.py
