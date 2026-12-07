@@ -11,6 +11,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         setText('header_email', session.user.email);
 
+        const meta = session.user.user_metadata || {};
+        const avatarUrl = meta.avatar_url || meta.picture;
+        const userImg = document.getElementById('user_img');
+        if (avatarUrl && userImg) {
+            userImg.referrerPolicy = 'no-referrer';
+            userImg.onerror = () => {
+                userImg.onerror = null;
+                userImg.src = '../img/default_user.webp';
+            };
+            // جوجل تعطي صورة 96px افتراضيًا، نطلب 192px لتظهر حادة على الشاشات عالية الكثافة
+            userImg.src = avatarUrl.replace(/=s\d+(-c)?$/, '=s192-c');
+        }
+
         const { data, error } = await supabaseClient
             .from('user_data')
             .select('fullname, phone, branch, parent_phone, level')
