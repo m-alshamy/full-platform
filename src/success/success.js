@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const url = `/check-transaction?tx=${encodeURIComponent(txId)}&access_token=${encodeURIComponent(session.access_token)}`;
+    const url = `/api/check-transaction?tx=${encodeURIComponent(txId)}&access_token=${encodeURIComponent(session.access_token)}`;
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         let data;

@@ -3,7 +3,7 @@
 //   POST /cache-purge
 //   Headers: { "X-Purge-Token": "<CACHE_PURGE_TOKEN>" }
 //   Body: { "path": "/rest/v1/courses" }
-import { json, missingEnv } from "./_lib/http.js";
+import { json, missingEnv } from "../_lib/http.js";
 
 const REQUIRED_ENV = ["CACHE_PURGE_TOKEN"];
 

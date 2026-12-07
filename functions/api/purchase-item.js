@@ -1,6 +1,6 @@
 // POST /purchase-item  — شراء عنصر داخلي من رصيد المحفظة
-import { json, missingEnv } from "./_lib/http.js";
-import { getUser, serviceRequest } from "./_lib/supabase.js";
+import { json, missingEnv } from "../_lib/http.js";
+import { getUser, serviceRequest } from "../_lib/supabase.js";
 
 const REQUIRED_ENV = ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"];
 

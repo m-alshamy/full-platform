@@ -26,7 +26,7 @@ export async function createPayment(env, { orderId, amount, email, origin }) {
     merchantId: env.KASHIER_MERCHANT_ID,
     merchantRedirect: `${origin}/success?tx=${orderId}`,
     // Kashier يرسل إشعار الدفع (موقّعًا) من خادمه إلى هنا، حتى لو أغلق المستخدم المتصفح
-    serverWebhook: `${origin}/kashier-webhook`,
+    serverWebhook: `${origin}/api/kashier-webhook`,
     display: "ar",
     type: "one-time",
     allowedMethods: "card,wallet",

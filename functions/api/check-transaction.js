@@ -1,8 +1,8 @@
 // GET /check-transaction?tx=...&access_token=...
 // للقراءة فقط: يرجع حالة العملية من قاعدة البيانات.
 // اعتماد الرصيد يتم حصرًا في /kashier-webhook (إشعار موقّع من Kashier).
-import { json, missingEnv } from "./_lib/http.js";
-import { getUser, serviceRequest, getBalance } from "./_lib/supabase.js";
+import { json, missingEnv } from "../_lib/http.js";
+import { getUser, serviceRequest, getBalance } from "../_lib/supabase.js";
 
 const REQUIRED_ENV = ["SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"];
 

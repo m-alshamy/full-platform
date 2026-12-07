@@ -5,9 +5,9 @@
 //   200 = استُلم/تجاهلناه عمدًا (لا إعادة محاولة)
 //   401 = توقيع غير صالح
 //   500 = خطأ عندنا (Kashier يعيد المحاولة حتى 10 مرات بفواصل متزايدة)
-import { missingEnv } from "./_lib/http.js";
-import { serviceRequest } from "./_lib/supabase.js";
-import { verifyWebhookSignature } from "./_lib/kashier.js";
+import { missingEnv } from "../_lib/http.js";
+import { serviceRequest } from "../_lib/supabase.js";
+import { verifyWebhookSignature } from "../_lib/kashier.js";
 
 const REQUIRED_ENV = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "KASHIER_API_KEY"];
 const reply = (status) => new Response(null, { status });

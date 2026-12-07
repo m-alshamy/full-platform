@@ -1,7 +1,7 @@
 // POST /create-payment  (يعادل _handle_create_payment في server.py)
-import { json, missingEnv, siteOrigin } from "./_lib/http.js";
-import { getUser, serviceRequest } from "./_lib/supabase.js";
-import { createPayment, GatewayRejected } from "./_lib/kashier.js";
+import { json, missingEnv, siteOrigin } from "../_lib/http.js";
+import { getUser, serviceRequest } from "../_lib/supabase.js";
+import { createPayment, GatewayRejected } from "../_lib/kashier.js";
 
 const MIN_AMOUNT = 1;
 const MAX_AMOUNT = 5000;
