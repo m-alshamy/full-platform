@@ -92,8 +92,9 @@ window.addEventListener('storage', (e) => {
   if (e.key === THEME_KEY) applyTheme(e.newValue);
 });
 
-menuBtn.addEventListener('click', toggleSideMenu);
-sideBlack.addEventListener('click', toggleSideMenu);
+menuBtn?.addEventListener('click', toggleSideMenu);
+sideBlack?.addEventListener('click', toggleSideMenu);
+
 document.addEventListener("DOMContentLoaded", function () {
   AOS.init({
 
