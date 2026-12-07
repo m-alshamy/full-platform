@@ -99,8 +99,9 @@ window.addEventListener('storage', (e) => {
 });
 
 // تشغيل الكود عند تحميل الصفحة
-menuBtn.addEventListener('click', toggleSideMenu);
-sideBlack.addEventListener('click', toggleSideMenu);
+menuBtn?.addEventListener('click', toggleSideMenu);
+sideBlack?.addEventListener('click', toggleSideMenu);
+
 document.addEventListener("DOMContentLoaded", function () {
   AOS.init({
     // المسافة بالبكسل من العنصر الأصلي لبدء الحركة
