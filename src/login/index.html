@@ -62,32 +62,6 @@
     </script>
 
     <style>
-        /* حقول صغيرة مساعدة للتسميات والتجميع بدون كتابة نفس الكلاسات في كل مكان */
-        .field-label {
-            display: block;
-            margin-bottom: 0.35rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .field-input {
-            width: 100%;
-            border-width: 1px;
-            border-radius: 0.5rem;
-            padding: 0.55rem 0.75rem;
-        }
-
-        .field-input:focus {
-            outline: none;
-            box-shadow: 0 0 0 2px var(--tw-ring-color, currentColor);
-        }
-
-        /* يضمن ظهور نموذج التسجيل كـ flex فعليًا (وليس block) بمجرد إزالة كلاس hidden منه،
-           بدون الاعتماد على ترتيب كلاسات hidden/flex في ملف Tailwind المُصدَّر */
-        #register-form:not(.hidden) {
-            display: flex;
-        }
-
         /* دوائر خلفية زخرفية بسيطة لجانب الترحيب */
         .deco-blob {
             position: absolute;
@@ -105,177 +79,40 @@
     <header
         class="fixed w-full flex justify-between px-10 h-14 items-center text-pri-text border-b border-b-sec-bg/10 backdrop-blur-sm z-49 overflow-clip">
 
-    <div class="w-16">
-      <a href="/" id="logo">
-        <img src="../img/shami.svg" alt="logo" class="">
-      </a>
-    </div>
+        <div class="w-16">
+            <a href="/" id="logo">
+                <img src="../img/shami.svg" alt="logo" class="">
+            </a>
+        </div>
 
-      <button onclick=" toggleMode()"
-                    class="modeBtn leading-none inline-flex rounded-full items-center justify-center hover:opacity-80 hover:cursor-pointer active:scale-95 select-none text-sec-bg">
-                <div class="hidden dark:block"><i class="ph ph-sun text-3xl"></i></div>
-                <div class="block dark:hidden"><i class="ph ph-moon text-3xl"></i></div>
-                </button>
+        <button onclick=" toggleMode()"
+            class="modeBtn leading-none inline-flex rounded-full items-center justify-center hover:opacity-80 hover:cursor-pointer active:scale-95 select-none text-sec-bg">
+            <div class="hidden dark:block"><i class="ph ph-sun text-3xl"></i></div>
+            <div class="block dark:hidden"><i class="ph ph-moon text-3xl"></i></div>
+        </button>
 
     </header>
 
     <div class="flex-1 min-h-0 w-full flex flex-col lg:flex-row">
 
-        <!-- نصف نموذجي الدخول والتسجيل -->
+        <!-- نصف تسجيل الدخول -->
         <section class="w-full lg:w-1/2 h-full flex flex-col overflow-y-auto px-4 py-18 sm:px-8">
             <div
-                class="m-auto border-0 dark:border-2 border-sec-bg/20 backdrop-blur-xl px-6 py-4 sm:px-8 shadow-sec-bg/20 shadow-lg dark:shadow-none w-full max-w-md rounded-3xl">
-                <h2 class="text-2xl font-bold mb-6 text-center lg:hidden">تسجيل الدخول للمنصة</h2>
+                class="flex flex-col items-center justify-center gap-8 m-auto border-0 dark:border-2 border-sec-bg/20 backdrop-blur-xl px-6 py-4 sm:px-8 shadow-sec-bg/20 shadow-lg dark:shadow-none w-full max-w-md rounded-3xl">
+                <h2 class="text-2xl font-bold mb-6 pb-4 text-center border-b-3 border-b-sec-bg/20">تسجيل الدخول للمنصة</h2>
                 <div id="auth-section">
 
-
-                    <!-- أزرار التبديل بين النموذجين -->
-                    <div class="flex mb-6 border-b" role="tablist">
-                        <button id="tab-login" onclick="showTab('login')" role="tab" aria-selected="true"
-                            class="flex-1 py-2 font-bold text-sec-item border-b-2 border-sec-item cursor-pointer">
-                            تسجيل الدخول
-                        </button>
-                        <button id="tab-register" onclick="showTab('register')" role="tab" aria-selected="false"
-                            class="flex-1 py-2 font-bold text-gray-400 cursor-pointer">
-                            حساب جديد
-                        </button>
-                    </div>
-
-                    <!-- نموذج تسجيل الدخول -->
-                    <form id="login-form" class="flex flex-col gap-3" onsubmit="event.preventDefault(); login();">
-
-                        <div>
-                            <label for="login-email" class="field-label">البريد الإلكتروني</label>
-                            <input type="email" id="login-email" name="email" required autocomplete="email"
-                                placeholder="example@email.com"
-                                class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
+                    <button type="button" id="google-btn" onclick="loginWithGoogle()"
+                        class="group h-12 px-6 border-2 border-gray-300 rounded-full transition duration-300 hover:border-blue-400 hover:cursor-pointer active:bg-blue-100">
+                        <div class="flex items-center space-x-4 justify-center">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class=" left-0 w-5"
+                                alt="google logo">
+                            <span
+                                class="block w-max font-semibold tracking-wide text-gray-700 dark:text-white text-sm transition duration-300 group-hover:text-blue-600 sm:text-base">
+                                متابعة بحساب جوجل
+                            </span>
                         </div>
-
-                        <div>
-                            <label for="login-password" class="field-label">كلمة المرور</label>
-                            <input type="password" id="login-password" name="password" required
-                                autocomplete="current-password" placeholder="••••••••"
-                                class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                        </div>
-
-                        <button type="submit"
-                            class="subBtn group py-3 px-6 bg-linear-to-tr bg-pri-item to-sec-item rounded-xl text-sm w-full font-semibold shadow-pri-item/50 text-black transition-transform hover:cursor-pointer hover:shadow-lg active:shadow-lg active:scale-95 select-none mt-1">
-                            تسجيل الدخول
-                        </button>
-                    </form>
-
-                    <!-- نموذج إنشاء حساب -->
-                    <form id="register-form" class="hidden flex-col gap-7"
-                        onsubmit="event.preventDefault(); register();">
-
-                        <!-- بيانات الحساب -->
-                        <fieldset class="flex flex-col gap-3">
-                            <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
-                                بيانات الحساب</legend>
-
-                            <div>
-                                <label for="register-email" class="field-label">البريد الإلكتروني</label>
-                                <input type="email" id="register-email" name="email" required autocomplete="email"
-                                    placeholder="example@email.com"
-                                    class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="register-password" class="field-label">كلمة المرور</label>
-                                    <input type="password" id="register-password" name="password" required
-                                        autocomplete="new-password" placeholder="••••••••"
-                                        class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                                </div>
-                                <div>
-                                    <label for="register-password-confirm" class="field-label">تأكيد كلمة المرور</label>
-                                    <input type="password" id="register-password-confirm" name="password_confirm"
-                                        required autocomplete="new-password" placeholder="••••••••"
-                                        class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <!-- البيانات الشخصية -->
-
-                        <fieldset class="flex flex-col gap-3">
-                            <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
-                                البيانات الشخصية</legend>
-
-                            <!-- تعديل حقول الاسم إلى 4 حقول في صف واحد -->
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div>
-                                    <label for="fname" class="field-label">الاسم الأول</label>
-                                    <input type="text" id="fname" name="fname" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                </div>
-                                <div>
-                                    <label for="sname" class="field-label">الاسم الثاني</label>
-                                    <input type="text" id="sname" name="sname" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                </div>
-                                <div>
-                                    <label for="tname" class="field-label">الاسم الثالث</label>
-                                    <input type="text" id="tname" name="tname" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                </div>
-                                <div>
-                                    <label for="lname" class="field-label">الاسم الأخير</label>
-                                    <input type="text" id="lname" name="lname" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="phone" class="field-label">رقم الهاتف</label>
-                                    <input type="tel" id="phone" name="phone" required autocomplete="tel"
-                                        placeholder="01xxxxxxxxx"
-                                        class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                                </div>
-                                <div>
-                                    <label for="guardian-phone" class="field-label">رقم هاتف ولي الأمر</label>
-                                    <input type="tel" id="guardian-phone" name="guardian_phone" required
-                                        autocomplete="tel" placeholder="01xxxxxxxxx"
-                                        class="field-input border focus:ring-2 focus:ring-pri-item" dir="ltr">
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <!-- بيانات الدراسة -->
-                        <fieldset class="flex flex-col gap-3">
-                            <legend class="text-sm font-bold text-sec-item mb-3 pb-1 border-b border-sec-bg/20 w-full">
-                                بيانات الصف الدراسي</legend>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="grade" class="field-label">الصف الدراسي</label>
-                                    <select id="grade" name="grade" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                        <option value="" disabled selected>اختر الصف</option>
-                                        <option value="أولى ثانوي">الصف الأول الثانوي</option>
-                                        <option value="ثانية ثانوي">الصف الثاني الثانوي</option>
-                                        <option value="ثالثة ثانوي">الصف الثالث الثانوي</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="section" class="field-label">الشعبة الدراسية</label>
-                                    <select id="section" name="section" required
-                                        class="field-input border focus:ring-2 focus:ring-pri-item">
-                                        <option value="" disabled selected>اختر الشعبة</option>
-                                        <option value="علمي رياضة">علمي رياضة</option>
-                                        <option value="علمي علوم">علمي علوم</option>
-                                        <option value="أدبي">أدبي</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </fieldset>
-
-                        <button type="submit"
-                            class="subBtn group py-3 px-6 bg-linear-to-tr bg-pri-item to-sec-item rounded-xl text-sm w-full font-semibold shadow-pri-item/50 text-black transition-transform hover:cursor-pointer hover:shadow-lg active:shadow-lg active:scale-95 select-none mt-1">
-                            إنشاء حساب جديد
-                        </button>
-                    </form>
+                    </button>
 
                     <p id="error-message" class="text-red-500 text-sm mt-4 text-center hidden" role="alert"></p>
                 </div>
