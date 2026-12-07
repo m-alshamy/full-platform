@@ -35,6 +35,7 @@
   </noscript>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
   <script src="../js/interface.js" defer></script>
 
@@ -240,7 +241,7 @@
             <div
               class="w-full lg:landscape:w-full landscape:w-[65%] sticky top-20 z-40 dark:bg-sec-bg/10 bg-sec-bg/5 rounded-2xl shadow-lg aspect-video flex items-center justify-center overflow-hidden shrink-0">
 
-              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/ZXiZSEiDB6Y?si=fnhI7WOHU5Hb53rs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <video id="video" controls preload="none" class="w-full h-full"></video>
 
             </div>
           </div>
@@ -253,6 +254,28 @@
   </main>
 
   </template>
+  <script>
+    const video = document.getElementById('video');
+    const videoSrc = '/api/stream/vid01/index.m3u8';
+
+    if (Hls.isSupported()) {
+      const hls = new Hls({
+        autoStartLoad: false,
+        maxBufferLength: 5,
+        maxMaxBufferLength: 10
+      });
+
+      hls.loadSource(videoSrc);
+      hls.attachMedia(video);
+
+      video.addEventListener('play', () => {
+        hls.startLoad();
+      });
+
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = videoSrc;
+    }
+  </script>
 </body>
 
 </html>

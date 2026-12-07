@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rechargeButton.textContent = 'تحقق...';
 
         try {
-            const response = await fetch('/create-payment', {
+            const response = await fetch('/api/create-payment', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

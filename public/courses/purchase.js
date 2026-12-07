@@ -12,7 +12,7 @@ async function purchaseCourse(courseId, buttonEl) {
     }
 
     try {
-        const response = await fetch('/purchase-item', {
+        const response = await fetch('/api/purchase-item', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
