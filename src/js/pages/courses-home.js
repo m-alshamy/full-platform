@@ -1,3 +1,3 @@
 document.addEventListener('DOMContentLoaded', function () {
-  window.SiteCourses.init({ limit: 4, defaultMode: 'latest', ownedOnly: false, showSubscription: true, emptyText: 'لا توجد كورسات حالياً' });
+  window.SiteCourses.init({ limit: 4, defaultMode: 'owned', ownedOnly: true, showSubscription: false, emptyText: 'لا توجد كورسات مملوكة حالياً' });
 });
