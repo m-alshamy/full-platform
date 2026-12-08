@@ -21,14 +21,17 @@
           .from('wallet')
           .select('balance')
           .eq('user_id', session.user.id)
-          .single();
+          .maybeSingle();
         if (error) throw error;
         window.SiteDom.setText(settings.balanceId, data ? data.balance : 0, '0');
       }
 
       document.addEventListener('DOMContentLoaded', function () {
         window.SiteSupabase.ready.then(async function ([client]) {
-          try { await fetchBalance(client); } catch (error) { console.error(error); }
+          try { await fetchBalance(client); } catch (error) {
+            window.SiteDom.setText(settings.balanceId, 0, '0');
+            console.error('تعذر جلب رصيد المحفظة:', error);
+          }
 
           const rechargeButton = window.SiteDom.get(settings.rechargeButtonId);
           const rechargeAmount = window.SiteDom.get(settings.amountId);
