@@ -4,9 +4,11 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // في interface.js، جنب تعريف supabaseClient الموجود بالفعل
 const supabasePublic = supabase.createClient(
-  window.location.origin,
-  SUPABASE_KEY    // نفس المفتاح اللي بتستخدمه في supabaseClient
+    window.location.origin,
+    SUPABASE_KEY    // نفس المفتاح اللي بتستخدمه في supabaseClient
 );
+
+let routing = false;
 
 // حارس الجلسة: بدون جلسة نشطة يُحوَّل الزائر لصفحة الدخول.
 // يجب أن يبقى هذا الـ callback بسيطاً ولا يرمي أي خطأ: أي استثناء داخله
@@ -20,6 +22,25 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     // إزالة الإخفاء فوراً بمجرد تأكيد الجلسة المحلية
     document.body?.removeAttribute('hidden');
 });
+async function routeUser(user) {
+    if (routing) return;
+    routing = true;
+
+    const { data, error } = await supabaseClient
+        .from('user_data')
+        .select('fullname')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    if (error) {
+        routing = false;
+        document.body.removeAttribute('hidden');
+        showError(error.message);
+        return;
+    }
+
+    window.location.href = (data && data.fullname) ? HOME_URL : COMPLETE_URL;
+}
 
 async function logout() {
     await supabaseClient.auth.signOut();
