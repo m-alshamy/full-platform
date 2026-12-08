@@ -9,6 +9,8 @@ const supabasePublic = supabase.createClient(
 );
 
 let routing = false;
+const HOME_URL = '../home';
+const COMPLETE_URL = '/login/complete-login.html';
 
 // حارس الجلسة: بدون جلسة نشطة يُحوَّل الزائر لصفحة الدخول.
 // يجب أن يبقى هذا الـ callback بسيطاً ولا يرمي أي خطأ: أي استثناء داخله
