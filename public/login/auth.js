@@ -7,7 +7,6 @@ const COMPLETE_URL = '/login/complete-login.html';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const errorMessage = document.getElementById('error-message');
-const googleBtn = document.getElementById('google-btn');
 
 let routing = false;
 
@@ -42,7 +41,7 @@ async function routeUser(user) {
 
 async function loginWithProvider(provider, btnElement) {
 
-    if (btnElement) btnElement.disabled = true;
+    document.querySelectorAll('.oauth-btn').forEach(btn => btn.disabled = true);
 
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: provider,
