@@ -3,7 +3,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // في interface.js، جنب تعريف supabaseClient الموجود بالفعل
-const supabasePublic = supabase.createClient(
+const supabasePublic = supabase.createClient( // unused
     window.location.origin,
     SUPABASE_KEY    // نفس المفتاح اللي بتستخدمه في supabaseClient
 );
@@ -17,31 +17,55 @@ const COMPLETE_URL = '/login/complete-login.html';
 // يجعل المكتبة تستدعيه مرة ثانية بجلسة فارغة فيحدث التحويل لصفحة الدخول.
 supabaseClient.auth.onAuthStateChange((event, session) => {
     if (!session) {
-        window.location.href = (event === 'SIGNED_OUT') ? '/' : '../login';
+        const target = (event === 'SIGNED_OUT') ? '/' : '../login';
+        if (!window.location.pathname.endsWith('login') && window.location.pathname !== target) {
+            window.location.href = target;
+        }
         return;
     }
 
-    // إزالة الإخفاء فوراً بمجرد تأكيد الجلسة المحلية
-    document.body?.removeAttribute('hidden');
+    // التحقق من اكتمال البيانات عند تحميل الجلسة أو تسجيل الدخول
+    if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
+        routeUser(session.user);
+    }
 });
+
 async function routeUser(user) {
     if (routing) return;
     routing = true;
 
-    const { data, error } = await supabaseClient
-        .from('user_data')
-        .select('fullname')
-        .eq('id', user.id)
-        .maybeSingle();
+    try {
+        const { data, error } = await supabaseClient
+            .from('user_data')
+            .select('fullname')
+            .eq('id', user.id)
+            .maybeSingle();
 
-    if (error) {
+        if (error) {
+            routing = false;
+            document.body?.removeAttribute('hidden');
+            if (typeof showError === 'function') {
+                showError(error.message);
+            }
+            return;
+        }
+
+        const isComplete = Boolean(data && data.fullname);
+        const currentPath = window.location.pathname;
+
+        // التوجيه فقط إذا لم يكن المستخدم في الوجهة الصحيحة بالفعل لتجنب التكرار اللانهائي
+        if (isComplete && !currentPath.includes('home')) {
+            window.location.href = HOME_URL;
+        } else if (!isComplete && !currentPath.includes('complete-login.html')) {
+            window.location.href = COMPLETE_URL;
+        } else {
+            // إزالة الإخفاء فقط بعد التأكد من الجلسة واكتمال البيانات وأن المستخدم في الصفحة الصحيحة
+            document.body?.removeAttribute('hidden');
+        }
+    } catch (err) {
         routing = false;
-        document.body.removeAttribute('hidden');
-        showError(error.message);
-        return;
+        console.error('Routing error:', err.message);
     }
-
-    window.location.href = (data && data.fullname) ? HOME_URL : COMPLETE_URL;
 }
 
 async function logout() {
