@@ -124,6 +124,7 @@ async function completeProfile() {
     }
 
     showError('تم حفظ بياناتك بنجاح. يتم تحويلك الآن...', true);
+    await supabaseClient.auth.refreshSession();
     window.location.href = HOME_URL;
 }
 
