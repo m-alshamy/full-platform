@@ -3,26 +3,40 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const supabasePublic = supabase.createClient(
-    window.location.origin,
-    SUPABASE_KEY
-);
+const HOME_URL = '/home/';
+const LOGIN_URL = '/login/';
+const COMPLETE_URL = '/login/complete-login';
 
 let routing = false;
-const HOME_URL = '../home';
-const COMPLETE_URL = '/login/complete-login.html';
+
+function normalize(path) {
+    return path
+        .replace(/\/index\.html$/, '/')
+        .replace(/\.html$/, '')
+        .replace(/(.)\/$/, '$1');
+}
+const currentPath = () => normalize(window.location.pathname);
+const isAt = (url) => currentPath() === normalize(url);
+
+function go(url) {
+    window.location.replace(url);
+}
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
     if (!session) {
-        const target = (event === 'SIGNED_OUT') ? '/' : '../login';
-        if (!window.location.pathname.endsWith('login') && window.location.pathname !== target) {
-            window.location.href = target;
+        const target = (event === 'SIGNED_OUT') ? '/' : LOGIN_URL;
+
+        if (isAt(LOGIN_URL) || isAt(target)) {
+            document.body?.removeAttribute('hidden');
+        } else {
+            go(target);
         }
         return;
     }
 
     if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
-        routeUser(session.user);
+
+        setTimeout(() => routeUser(session.user), 0);
     }
 });
 
@@ -40,21 +54,18 @@ async function routeUser(user) {
         if (error) {
             routing = false;
             document.body?.removeAttribute('hidden');
-            if (typeof showError === 'function') {
-                showError(error.message);
-            }
+            if (typeof showError === 'function') showError(error.message);
             return;
         }
 
         const isComplete = Boolean(data && data.fullname);
-        const currentPath = window.location.pathname;
 
-        if (isComplete && !currentPath.includes('home')) {
-            window.location.href = HOME_URL;
-        } else if (!isComplete && !currentPath.includes('complete-login.html')) {
-            window.location.href = COMPLETE_URL;
+        if (isComplete && !currentPath().startsWith('/home')) {
+            go(HOME_URL);
+        } else if (!isComplete && !isAt(COMPLETE_URL)) {
+            go(COMPLETE_URL);
         } else {
-
+            routing = false;
             document.body?.removeAttribute('hidden');
         }
     } catch (err) {
