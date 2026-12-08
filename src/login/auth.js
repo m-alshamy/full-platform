@@ -8,7 +8,6 @@ const COMPLETE_URL = '/login/complete-login.html';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const errorMessage = document.getElementById('error-message');
-const googleBtn = document.getElementById('google-btn');
 
 let routing = false;
 
@@ -48,7 +47,9 @@ async function routeUser(user) {
 
 async function loginWithProvider(provider, btnElement) {
     // تعطيل الزر الذي تم الضغط عليه لمنع التكرار
-    if (btnElement) btnElement.disabled = true;
+    // if (btnElement) btnElement.disabled = true;
+    // تعطيل كل أزرار المصادقة في الصفحة
+    document.querySelectorAll('.oauth-btn').forEach(btn => btn.disabled = true);
 
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: provider, // هنا نستخدم المتغير القادم من المعامل
