@@ -14,9 +14,10 @@
 
     async signInWithProvider(client, provider, button) {
       if (button) button.disabled = true;
+      const redirectTo = new URL('/login/', window.location.origin).href;
       const { error } = await client.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: window.location.origin + window.location.pathname }
+        options: { redirectTo }
       });
       if (error && button) button.disabled = false;
       return { error };
