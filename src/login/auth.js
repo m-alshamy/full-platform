@@ -44,18 +44,22 @@ async function routeUser(user) {
 
 // ---------- تسجيل الدخول بجوجل ----------
 
-async function loginWithGoogle() {
-    googleBtn.disabled = true;
+// ---------- تسجيل الدخول بأي مزود خدمة (OAuth) ----------
+
+async function loginWithProvider(provider, btnElement) {
+    // تعطيل الزر الذي تم الضغط عليه لمنع التكرار
+    if (btnElement) btnElement.disabled = true;
 
     const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: 'google',
+        provider: provider, // هنا نستخدم المتغير القادم من المعامل
         options: {
             redirectTo: window.location.origin + window.location.pathname
         }
     });
 
     if (error) {
-        googleBtn.disabled = false;
+        // إعادة تفعيل نفس الزر في حال حدوث خطأ
+        if (btnElement) btnElement.disabled = false;
         showError(error.message);
     }
 }

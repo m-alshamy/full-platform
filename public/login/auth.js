@@ -40,18 +40,20 @@ async function routeUser(user) {
     window.location.href = (data && data.fullname) ? HOME_URL : COMPLETE_URL;
 }
 
-async function loginWithGoogle() {
-    googleBtn.disabled = true;
+async function loginWithProvider(provider, btnElement) {
+
+    if (btnElement) btnElement.disabled = true;
 
     const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: 'google',
+        provider: provider,
         options: {
             redirectTo: window.location.origin + window.location.pathname
         }
     });
 
     if (error) {
-        googleBtn.disabled = false;
+
+        if (btnElement) btnElement.disabled = false;
         showError(error.message);
     }
 }

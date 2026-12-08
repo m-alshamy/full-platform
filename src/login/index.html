@@ -99,17 +99,28 @@
         <section class="w-full lg:w-1/2 h-full flex flex-col overflow-y-auto px-4 py-18 sm:px-8">
             <div
                 class="flex flex-col items-center justify-center gap-8 m-auto border-0 dark:border-2 border-sec-bg/20 backdrop-blur-xl px-6 py-4 sm:px-8 shadow-sec-bg/20 shadow-lg dark:shadow-none w-full max-w-md rounded-3xl">
-                <h2 class="text-2xl font-bold mb-6 pb-4 text-center border-b-3 border-b-sec-bg/20">تسجيل الدخول للمنصة</h2>
-                <div id="auth-section">
+                <h2 class="text-2xl font-bold mb-6 pb-4 text-center border-b-3 border-b-sec-bg/20">تسجيل الدخول للمنصة
+                </h2>
+                <div id="auth-section" class="w-full h-full flex flex-col gap-8">
 
-                    <button type="button" id="google-btn" onclick="loginWithGoogle()"
+                    <button type="button" id="google-btn" onclick="loginWithProvider('google', this)"
                         class="group h-12 px-6 border-2 border-gray-300 rounded-full transition duration-300 hover:border-blue-400 hover:cursor-pointer active:bg-blue-100">
                         <div class="flex items-center space-x-4 justify-center">
-                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class=" left-0 w-5"
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class=" left-0 w-6"
                                 alt="google logo">
                             <span
                                 class="block w-max font-semibold tracking-wide text-gray-700 dark:text-white text-sm transition duration-300 group-hover:text-blue-600 sm:text-base">
                                 متابعة بحساب جوجل
+                            </span>
+                        </div>
+                    </button>
+                    <button type="button" id="google-btn" onclick="loginWithProvider('github', this)"
+                        class="group h-12 px-6 border-2 border-gray-300 rounded-full transition duration-300 hover:border-blue-400 hover:cursor-pointer active:bg-blue-100">
+                        <div class="flex items-center space-x-4 justify-center">
+                            <i class="fa-brands fa-github text-2xl"></i>
+                            <span
+                                class="block w-max font-semibold tracking-wide text-gray-700 dark:text-white text-sm transition duration-300 group-hover:text-blue-600 sm:text-base">
+                                متابعة بحساب Github
                             </span>
                         </div>
                     </button>
